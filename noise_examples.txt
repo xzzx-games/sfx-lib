@@ -1,0 +1,135 @@
+# Noise Oscillator Examples
+# This file demonstrates various sounds you can create with the W_NOISE oscillator
+# Configure noise with set_noise_params: voice_id,seed,taps,width
+
+# ============================================================
+# NES/FAMITRACKER AUTHENTIC NOISE
+# ============================================================
+# The NES uses taps=3 (bits 1 and 0) for both modes
+# Short mode uses 6-bit, long mode uses 15-bit width
+
+# NES Hi-Hat (Short Mode - Metallic)
+# 6-bit mode gives that classic NES percussion sound
+0:add_voice,nes_hh,W_NOISE,3520,0.35
+0:set_noise_params,nes_hh,1,3,6
+10:add_adsr,nes_hh,env,0.001,0.04,0.0,0.03,1.0
+10:mod_target,nes_hh,env,MOD_AMP
+100:note_on,nes_hh,3520
+250:note_off,nes_hh
+
+# NES Snare (Short Mode)
+# Authentic NES snare using 6-bit mode with pitch drop
+300:add_voice,nes_snare,W_NOISE,440,0.5
+300:set_noise_params,nes_snare,1,3,6
+310:add_lfo,nes_snare,drop,W_SAW_DESC,0.0,320,false,false
+320:mod_target,nes_snare,drop,MOD_FREQ
+330:add_adsr,nes_snare,senv,0.001,0.12,0.0,0.08,1.0
+340:mod_target,nes_snare,senv,MOD_AMP
+400:note_on,nes_snare,440
+600:note_off,nes_snare
+
+# NES White Noise (Long Mode - 15-bit)
+# This is the classic NES hiss sound for wind/atmosphere
+# Use seed=16384 (0x4000) to avoid short cycles
+700:add_voice,nes_hiss,W_NOISE,1760,0.3
+700:set_noise_params,nes_hiss,16384,3,15
+710:add_adsr,nes_hiss,henv,0.01,0.05,0.8,0.1,1.0
+720:mod_target,nes_hiss,henv,MOD_AMP
+800:note_on,nes_hiss,1760
+1500:note_off,nes_hiss
+
+# NES Cymbal (Long Mode)
+# 15-bit for longer pattern, sounds more natural
+1600:add_voice,nes_cym,W_NOISE,3520,0.5
+1600:set_noise_params,nes_cym,16384,3,15
+1610:add_adsr,nes_cym,cenv,0.005,0.4,0.3,0.5,1.0
+1620:mod_target,nes_cym,cenv,MOD_AMP
+1700:note_on,nes_cym,3520
+2400:note_off,nes_cym
+
+# ============================================================
+# OTHER RETRO STYLES
+# ============================================================
+
+# Example 1: Classic Hi-Hat
+# High frequency white noise with short decay envelope
+2500:add_voice,hihat,W_NOISE,4000,0.4
+2500:set_noise_params,hihat,12345,0xB400,16
+2510:add_adsr,hihat,env,0.001,0.05,0.0,0.05,1.0
+2510:mod_target,hihat,env,MOD_AMP
+2600:note_on,hihat,4000
+2800:note_off,hihat
+
+# Example 2: Snare Drum
+# Pitched noise (250Hz) with frequency sweep and decay
+# Uses narrow 8-bit LFSR for more tonal character
+3000:add_voice,snare,W_NOISE,250,0.6
+3000:set_noise_params,snare,54321,0x48,8
+3010:add_lfo,snare,pitch,W_SAW_DESC,0.0,180,false,false
+3020:mod_target,snare,pitch,MOD_FREQ
+3030:add_adsr,snare,senv,0.001,0.15,0.0,0.1,1.0
+3040:mod_target,snare,senv,MOD_AMP
+3100:note_on,snare,250
+3300:note_off,snare
+
+# Example 3: Retro Laser Zap
+# Narrow LFSR (6-bit) for crunchy 8-bit sound
+# Fast descending pitch sweep
+3500:add_voice,laser,W_NOISE,3000,0.5
+3500:set_noise_params,laser,9999,0x48,6
+3510:add_lfo,laser,sweep,W_SAW_DESC,0.0,2500,false,false
+3520:mod_target,laser,sweep,MOD_FREQ
+3530:add_adsr,laser,lenv,0.001,0.2,0.0,0.05,1.0
+3540:mod_target,laser,lenv,MOD_AMP
+3600:note_on,laser,3000
+3850:note_off,laser
+
+# Example 4: Wind/Whoosh Effect
+# Wide LFSR (24-bit) for long non-repeating pattern
+# Low frequency with slow amplitude modulation
+4000:add_voice,wind,W_NOISE,400,0.25
+4000:set_noise_params,wind,88888,0xE10000,24
+4010:add_lfo,wind,wobble,W_TRIANGLE,0.5,0.15,false,false
+4020:mod_target,wind,wobble,MOD_AMP
+4100:note_on,wind,400
+5100:note_off,wind
+
+# Example 5: Explosion
+# Medium frequency noise with fast attack/decay
+# Uses echo for depth
+5300:add_voice,boom,W_NOISE,800,0.7
+5300:set_noise_params,boom,11111,0xB400,16
+5310:add_lfo,boom,drop,W_SAW_DESC,0.0,600,false,false
+5320:mod_target,boom,drop,MOD_FREQ
+5330:add_adsr,boom,benv,0.005,0.25,0.0,0.2,1.0
+5340:mod_target,boom,benv,MOD_AMP
+5350:add_echo,boom,0.8,0.15,4,0.5,false
+5400:note_on,boom,800
+5800:note_off,boom
+
+# Example 6: Bitcrushed Kick Drum
+# Very narrow LFSR (4-bit) for extreme lo-fi sound
+# Low frequency with steep frequency sweep
+6000:add_voice,kick,W_NOISE,120,0.8
+6000:set_noise_params,kick,7,0x9,4
+6010:add_lfo,kick,thump,W_SAW_DESC,0.0,100,false,false
+6020:mod_target,kick,thump,MOD_FREQ
+6030:add_adsr,kick,kenv,0.001,0.18,0.0,0.05,1.0
+6040:mod_target,kick,kenv,MOD_AMP
+6100:note_on,kick,120
+6300:note_off,kick
+
+# Example 7: Cymbal Crash
+# High frequency, wide LFSR for complex texture
+# Long decay with brightness reduction
+6500:add_voice,cymbal,W_NOISE,6000,0.5
+6500:set_noise_params,cymbal,99999,0xE10000,24
+6510:add_lfo,cymbal,dark,W_SAW_DESC,0.0,3000,false,false
+6520:mod_target,cymbal,dark,MOD_FREQ
+6530:add_adsr,cymbal,cenv,0.001,0.8,0.0,0.6,1.0
+6540:mod_target,cymbal,cenv,MOD_AMP
+6550:add_echo,cymbal,1.0,0.25,3,0.4,false
+6600:note_on,cymbal,6000
+8000:note_off,cymbal
+
+8500:done
