@@ -1,3 +1,5 @@
+This is a sound effects library with a GUI for experimentation. I used LLM CLIs for almost everything, including the readme below. Have fun.
+
 # SFX Library
 
 A powerful C++ sound effects library with a domain-specific language (DSL) for creating complex audio synthesis and real-time parameter control.
